@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  fantasy-app:
+    build: .
+    image: yahoo-bidding-assistant:dev
+    container_name: yahoo_tui_dev
+    volumes:
+      # Mount the current directory for live code reloading
+      - .:/app
+      # Ensure tokens persist outside the container lifecycle
+      - ./auth_tokens:/app/auth_tokens 
+    env_file:
+      - .env
+    # Interactive and TTY are REQUIRED for TUI applications
+    stdin_open: true
+    tty: true
